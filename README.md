@@ -1,11 +1,11 @@
 # The Lantern Keeper's Last Night
 
-![Bounty](https://make.fun/badge/best-point-and-click-game-20261206-2000.svg)
-![Rank](https://make.fun/badge/best-point-and-click-game-20261206-2000/DigitalDreams-Px/point-and-click-game/rank.svg)
-![Reward](https://make.fun/badge/best-point-and-click-game-20261206-2000/DigitalDreams-Px/point-and-click-game/reward.svg)
+[![Bounty](https://make.fun/badge/best-point-and-click-game-20261206-2000.svg)](https://make.fun/bounty/best-point-and-click-game-20261206-2000)
+[![Rank](https://make.fun/badge/best-point-and-click-game-20261206-2000/DigitalDreams-Px/point-and-click-game/rank.svg)](https://make.fun/bounty/best-point-and-click-game-20261206-2000)
+[![Reward](https://make.fun/badge/best-point-and-click-game-20261206-2000/DigitalDreams-Px/point-and-click-game/reward.svg)](https://make.fun/bounty/best-point-and-click-game-20261206-2000)
 
 An original point-and-click adventure game, built for the
-[best point and click game bounty](https://make.fun/c/best-point-and-click-game-20261206-2000).
+[best point and click game bounty](https://make.fun/bounty/best-point-and-click-game-20261206-2000).
 It runs entirely from static files in `game/` — no build step, no network
 requests, no libraries. Open `game/index.html` in a desktop browser (or serve
 `game/` with any static server) and play with mouse and keyboard.
