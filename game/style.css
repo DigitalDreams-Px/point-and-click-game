@@ -1,0 +1,214 @@
+/* The Lantern Keeper's Last Night — presentation for the painted scene and the
+   point-and-click chrome (title bar, dialogue box, inventory strip). */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #14101f;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #f3e9d2;
+}
+
+#stage {
+  position: relative;
+  width: min(1280px, 100vw);
+  aspect-ratio: 1280 / 800;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #1c1530;
+  user-select: none;
+}
+
+#scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: default;
+}
+
+#titlebar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 16px;
+  background: linear-gradient(rgba(10, 6, 24, 0.82), rgba(10, 6, 24, 0));
+  font-size: 15px;
+  pointer-events: none;
+}
+
+#game-title {
+  font-size: 21px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  color: #ffd98a;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+#hint {
+  font-size: 13px;
+  font-style: italic;
+  color: #cfc4a8;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+#hotspot-label {
+  position: absolute;
+  display: none;
+  padding: 4px 10px;
+  border: 1px solid #ffd98a;
+  border-radius: 12px;
+  background: rgba(20, 12, 40, 0.9);
+  color: #ffe9b8;
+  font-size: 14px;
+  font-style: italic;
+  pointer-events: none;
+  transform: translate(-50%, -140%);
+  white-space: nowrap;
+  z-index: 5;
+}
+
+#dialogue {
+  position: absolute;
+  left: 50%;
+  bottom: 96px;
+  transform: translateX(-50%);
+  width: min(760px, 92%);
+  min-height: 64px;
+  padding: 12px 18px;
+  border: 2px solid #8a6b3a;
+  border-radius: 10px;
+  background: rgba(24, 16, 38, 0.92);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+  font-size: 18px;
+  line-height: 1.45;
+  z-index: 4;
+}
+
+#dialogue.hidden { display: none; }
+
+#speaker {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #ffd98a;
+}
+
+#inventory {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 76px;
+  padding: 8px 16px;
+  background: linear-gradient(rgba(16, 10, 30, 0.25), rgba(16, 10, 30, 0.95) 40%);
+  z-index: 4;
+}
+
+.inv-label {
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #bfae8a;
+}
+
+.inv-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 92px;
+  height: 58px;
+  border: 2px solid #6b5636;
+  border-radius: 8px;
+  background: rgba(46, 34, 66, 0.85);
+  color: #f3e9d2;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.inv-slot:hover { border-color: #ffd98a; }
+
+.inv-slot.selected {
+  border-color: #ffd98a;
+  background: rgba(122, 88, 32, 0.9);
+  box-shadow: 0 0 0 2px #ffd98a66, 0 0 14px #ffd98a88;
+}
+
+.inv-slot.used {
+  opacity: 0.45;
+  border-style: dashed;
+}
+
+.inv-icon { font-size: 22px; line-height: 1; }
+.inv-name { font-size: 12px; margin-top: 3px; }
+
+#objective {
+  margin-left: auto;
+  max-width: 430px;
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.35;
+  color: #d8cba6;
+  text-align: right;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+#win-banner {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  transform: translate(-50%, -50%);
+  width: min(560px, 88%);
+  padding: 26px 30px;
+  border: 3px solid #ffd98a;
+  border-radius: 14px;
+  background: rgba(24, 16, 38, 0.96);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+  text-align: center;
+  z-index: 6;
+}
+
+#win-banner.hidden { display: none; }
+
+#win-title {
+  font-size: 32px;
+  font-weight: bold;
+  color: #ffd98a;
+  margin-bottom: 10px;
+}
+
+#win-text {
+  font-size: 17px;
+  line-height: 1.5;
+  color: #f3e9d2;
+  margin-bottom: 18px;
+}
+
+#play-again {
+  padding: 10px 22px;
+  border: 2px solid #ffd98a;
+  border-radius: 8px;
+  background: #7a5820;
+  color: #fff2d0;
+  font-family: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#play-again:hover { background: #96702c; }

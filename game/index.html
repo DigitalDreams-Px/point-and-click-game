@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lantern Keeper's Last Night</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="scene" width="1280" height="800"></canvas>
+  <div id="titlebar">
+    <span id="game-title">The Lantern Keeper's Last Night</span>
+    <span id="hint">Click a glowing spot to walk there &middot; Tab cycles spots &middot; 1 / 2 pick an item &middot; R restarts</span>
+  </div>
+  <div id="hotspot-label"></div>
+  <div id="dialogue" class="hidden">
+    <span id="speaker"></span>
+    <span id="line"></span>
+  </div>
+  <div id="inventory">
+    <div class="inv-label">Satchel</div>
+    <button class="inv-slot" id="slot-key" data-item="key" title="Brass key (press 1)">
+      <span class="inv-icon" aria-hidden="true">&#128273;</span>
+      <span class="inv-name">Brass key</span>
+    </button>
+    <button class="inv-slot" id="slot-oil" data-item="oil" title="Oil can (press 2)">
+      <span class="inv-icon" aria-hidden="true">&#128738;</span>
+      <span class="inv-name">Oil can</span>
+    </button>
+    <div id="objective">Light the lantern, then unlock the lighthouse door before the storm hits.</div>
+  </div>
+  <div id="win-banner" class="hidden">
+    <div id="win-title">The light is lit!</div>
+    <div id="win-text">The beam sweeps out over the black water, and somewhere out there a ship turns for home. Mira did it &mdash; one last night, done right.</div>
+    <button id="play-again">Play again (R)</button>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
